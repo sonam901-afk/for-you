@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tsering Choezom la</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --light-pink: #ffe6e6; --dark-pink: #ff0a54; }
+        body { margin: 0; background-color: var(--light-pink); font-family: 'Poppins', sans-serif; height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; overflow: hidden; }
+        .hidden { display: none !important; }
+
+        /* --- Floating Hearts Background --- */
+        .floating-heart {
+            position: absolute;
+            color: var(--pink);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* --- STAGE 1: THE RUNAWAY --- */
+        .bear-img { width: 220px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 5px solid white; }
+        
+        #button-container { height: 160px; display: flex; align-items: center; justify-content: center; position: relative; width: 100%; }
+        
+        .btn-yes { background: #28a745; color: white; border: none; padding: 15px 35px; border-radius: 50px; cursor: pointer; font-size: 1.2rem; font-weight: bold; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4); z-index: 11; margin-right: 15px; }
+        
+        .btn-no { position: relative; transition: 0.1s; z-index: 10; border-radius: 20px; border: none; background: #ff708d; color: white; padding: 12px 28px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        /* --- STAGE 2: WHY YOU --- */
+        #why-you-stage { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); max-width: 450px; width: 90%; }
+        .heart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0; justify-items: center; }
+        .heart-wrapper { position: relative; width: 100px; height: 100px; cursor: pointer; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; }
+        .heart-svg { width: 100%; height: 100%; fill: #ffccd5; transition: fill 0.4s ease; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .heart-wrapper.revealed .heart-svg { fill: var(--pink); }
+        .reason-text { position: absolute; width: 85%; font-size: 0.7rem; font-weight: 800; color: white; text-align: center; opacity: 0; transition: 0.3s; pointer-events: none; }
+        .heart-wrapper.revealed .reason-text { opacity: 1; }
+
+        /* --- STAGE 3: GIFT MENU --- */
+        .gift-card { background: white; padding: 25px; border-radius: 20px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 400px; margin: 20px auto; }
+        #forever-wrapper { margin-top: 35px; opacity: 0; transform: translateY(30px); transition: 1.2s; visibility: hidden; }
+        #forever-wrapper.visible { opacity: 1; transform: translateY(0); visibility: visible; }
+        .forever-btn { background: linear-gradient(45deg, var(--dark-pink), #ff9f43); color: white; border: none; padding: 18px 45px; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4); animation: pulse 2s infinite; }
+
+        /* --- OVERLAYS --- */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+        .overlay-card { background: white; padding: 35px; border-radius: 25px; max-width: 380px; width: 90%; text-align: center; }
+        .polaroid { background: white; padding: 12px 12px 25px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 150px; transform: rotate(-3deg); margin: 10px; }
+        .polaroid img { width: 100%; height: 170px; object-fit: cover; }
+        .back-btn { margin-top: 25px; background: #f0f0f0; color: #333; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-weight: 600; }
+        
+        .forever-content { background: #fff0f3; border-radius: 30px; overflow: hidden; max-width: 420px; width: 95%; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+        
+        /* Closing Screen */
+        #closing-screen { background: var(--pink); color: white; z-index: 200; }
+        
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div id="heart-bg"></div>
+
+    <div id="q-stage">
+        <img src="Screenshot 2026-02-13 161821.png" class="bear-img" alt="Valentine Image">
+        <h1 style="color: var(--pink); font-family: 'Great Vibes', cursive; font-size: 3.2rem; margin: 0 0 25px 0;">Will you be my Valentine, <br> Tsering Choezom la? 🥺</h1>
+        <div id="button-container">
+            <button id="yes-btn" class="btn-yes" onclick="handleYesClick()">YES!</button>
+            <button id="no-btn" class="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="why-you-stage" class="hidden">
+        <h1 style="color: var(--pink); font-family: 'Great Vibes', cursive; font-size: 3rem; margin:0;">Why you?</h1>
+        <p style="font-size: 0.95rem; color: #777;">Tap the hearts ❤️</p>
+        <div class="heart-grid">
+            <div class="heart-wrapper" onclick="revealHeart(this)"><svg class="heart-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="reason-text">YOU MAKE LIFE BEAUTIFUL.</div></div>
+            <div class="heart-wrapper" onclick="revealHeart(this)"><svg class="heart-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="reason-text">YOU ARE MY FAVOURITE.</div></div>
+            <div class="heart-wrapper" onclick="revealHeart(this)"><svg class="heart-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="reason-text">BECAUSE IT'S YOU.</div></div>
+            <div class="heart-wrapper" onclick="revealHeart(this)"><svg class="heart-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="reason-text">YOU MAKE ME KEEP GOING.</div></div>
+        </div>
+        <button id="continue-to-gifts" class="hidden" onclick="nextStage('gift-menu')" style="background:var(--pink); color:white; border:none; padding:15px 40px; border-radius:50px; font-weight:bold; cursor:pointer;">Continue.. →</button>
+    </div>
+
+    <div id="gift-menu" class="hidden">
+        <h1 style="color: var(--pink); font-family: 'Great Vibes', cursive; font-size: 3.5rem;">Gifts for you... 🎁</h1>
+        <div class="menu-grid">
+            <div class="gift-card" onclick="openGift('letter')"><span style="font-size:2.5rem;">💌</span><br><b>Letter</b></div>
+            <div class="gift-card" onclick="openGift('gallery')"><span style="font-size:2.5rem;">📸</span><br><b>Gallery</b></div>
+        </div>
+        <div id="forever-wrapper">
+            <button class="forever-btn" onclick="triggerFinalReveal()">One Last Thing... ❤️<br><span style="font-size: 0.75rem; font-weight: 300;">(sorry, there isn't much...)</span></button>
+        </div>
+    </div>
+
+    <div id="letter-box" class="overlay hidden">
+        <div class="overlay-card">
+            <h2 style="font-family:'Poppins', sans-serif; font-weight: 700; color:var(--pink); font-size:1.8rem; margin:0;">Dear LOML...</h2>
+            <p style="font-size: 0.9rem; line-height: 1.6; color:#444; margin: 20px 0; text-align: left;">
+                I might not always have the perfect words, but I want you to know this: You make the heavy days feel light and the quiet moments feel full. I know we’ve had our share of ups and downs, and I’m really sorry for the times I’ve made you cry. I truly appreciate you sticking by me through it all. You're the person who keeps me going and the motivation that pushes me to be better. I’m just really glad to have you by my side. You’re more than I ever knew I needed.
+                <br><br>
+                <b style="color:var(--pink)">Happy Valentine's Day, My 10ml ❤️</b>
+            </p>
+            <button class="back-btn" onclick="hideOverlay('letter-box')">Close</button>
+        </div>
+    </div>
+
+    <div id="photo-box" class="overlay hidden">
+        <h2 style="color: white; font-family: 'Great Vibes', cursive; font-size: 3rem; margin-bottom: 5px;">Look at this cutie 😭</h2>
+        <p style="font-size: 0.8rem; color: #eee; margin-top: 0; margin-bottom: 20px;">(haven't got many pics of yours on my laptop 😅)</p>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+            <div class="polaroid"><img src="Screenshot 2025-12-26 112127.jpg"></div>
+            <div class="polaroid"><img src="Screenshot 2025-12-20 2041201.jpg"></div>
+        </div>
+        <button class="back-btn" onclick="hideOverlay('photo-box')">Close</button>
+    </div>
+
+    <div id="final-box" class="overlay hidden" style="background: rgba(255,235,235,0.98);">
+        <div class="forever-content">
+            <img src="Screenshot 2026-02-13 160515.png" alt="Final Hug" style="width:100%;">
+            <div style="padding: 30px;">
+                <h1 style="font-family: 'Great Vibes'; color: var(--pink); font-size: 2.2rem; margin: 0;">To My LOML ❤️</h1>
+                <p style="font-size: 0.9rem; color: #555; margin-top: 20px; line-height: 1.6;">
+                    Every day with you is just better. We've been through many ups and downs together, but it only makes me more sure of us. Wherever life takes us, I’ll always choose you. Thank you for being my peace.
+                    <br><br>
+                    Happy Valentine's Day—I'm so grateful for every day with you.
+                </p>
+                <button class="back-btn" onclick="startExitSequence()" style="background: var(--pink); color:white; width: 100%; font-size: 1.1rem; padding: 15px;">Finished! 🧿</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="closing-screen" class="overlay hidden">
+        <h1 style="font-family: 'Great Vibes'; font-size: 3rem;">Thank You! ❤️</h1>
+        <p style="font-size: 1.2rem; margin-top: 10px;">Closing in <span id="timer">5</span>...</p>
+        <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 20px;">(If it doesn't close automatically, you can close this tab.)</p>
+    </div>
+
+    <script>
+        // Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.getElementById('heart-bg').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+
+        // Runaway & Grow Logic
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        let yesScale = 1;
+
+        noBtn.addEventListener('mouseover', () => {
+            noBtn.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - noBtn.clientWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.clientHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            yesScale += 0.4;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        });
+
+        // Handle YES click with Confetti
+        function handleYesClick() {
+            // Blast confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // Wait a split second so she sees the confetti, then move on
+            setTimeout(() => {
+                nextStage('why-you-stage');
+            }, 800); 
+        }
+
+        function nextStage(id) {
+            document.querySelectorAll('body > div:not(#heart-bg)').forEach(div => div.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        let revealed = 0;
+        function revealHeart(el) {
+            if (!el.classList.contains('revealed')) {
+                el.classList.add('revealed');
+                revealed++;
+                if (revealed === 4) document.getElementById('continue-to-gifts').classList.remove('hidden');
+            }
+        }
+
+        const opened = new Set();
+        function openGift(type) {
+            opened.add(type);
+            showOverlay(type === 'letter' ? 'letter-box' : 'photo-box');
+            if (opened.size === 2) document.getElementById('forever-wrapper').classList.add('visible');
+        }
+
+        function triggerFinalReveal() {
+            showOverlay('final-box');
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ff0a54', '#ffffff'] });
+        }
+
+        // Exit Logic
+        function startExitSequence() {
+            // Hide everything else
+            document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
+            document.getElementById('final-box').classList.add('hidden');
+            
+            // Show closing screen
+            const closingScreen = document.getElementById('closing-screen');
+            closingScreen.classList.remove('hidden');
+            
+            let timeLeft = 5;
+            const timerEl = document.getElementById('timer');
+            
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    window.close(); // Try to close
+                    // Fallback if browser blocks close
+                    timerEl.parentElement.innerHTML = "Happy Valentine's Day! <br> You can close this tab now. ❤️";
+                }
+            }, 1000);
+        }
+
+        function showOverlay(id) { document.getElementById(id).classList.remove('hidden'); }
+        function hideOverlay(id) { document.getElementById(id).classList.add('hidden'); }
+    </script>
+</body>
+</html>
